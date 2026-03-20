@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limites des fonctions — Terminale Spécialité Mathématiques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+:root {
+  --bg:     #f2f4f7;
+  --bg2:    #e8ebf0;
+  --bg3:    #dde1e8;
+  --card:   #ffffff;
+  --ink:    #18202c;
+  --ink2:   #3a4455;
+  --ink3:   #7a8499;
+  --rose:   #b04070;
+  --rose2:  #d870a0;
+  --rose3:  #fce8f2;
+  --sage:   #3a7a5c;
+  --sage2:  #c8e8d8;
+  --blue:   #2050a0;
+  --blue2:  #4070c8;
+  --blue3:  #dce8f8;
+  --amber:  #8a5c10;
+  --amber2: #faeac8;
+  --plum:   #603080;
+  --plum2:  #ecddf8;
+  --border: #cdd2dc;
+  --sh:     0 1px 6px rgba(0,0,0,0.07);
+  --sh2:    0 4px 20px rgba(0,0,0,0.10);
+  --r: 9px;
+  --font-h: 'Crimson Pro', Georgia, serif;
+  --font-b: 'DM Sans', sans-serif;
+  --font-m: 'Roboto Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-b); font-size: 16px; line-height: 1.73; }
+
+/* ── HEADER ── */
+header {
+  background: var(--ink);
+  padding: 3.8rem 2rem 3.2rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 40%, rgba(176,64,112,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 75% 60%, rgba(58,122,92,0.15) 0%, transparent 55%);
+  pointer-events: none;
+}
+header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--rose), var(--sage), var(--rose));
+}
+.badge {
+  display: inline-block;
+  font-family: var(--font-m); font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 20px;
+  padding: 0.28em 1em; margin-bottom: 1.3rem;
+}
+h1 {
+  font-family: var(--font-h);
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-weight: 700; line-height: 1.08; color: #fff; letter-spacing: -0.01em;
+}
+h1 em { font-style: italic; color: #f0a8c8; }
+.subtitle { font-family: var(--font-h); font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.5); margin-top: 0.7rem; }
+.official-link {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  margin-top: 1.2rem; font-family: var(--font-m); font-size: 0.74rem;
+  color: #a8c8f0; text-decoration: none;
+  border-bottom: 1px dashed rgba(168,200,240,0.4); padding-bottom: 1px; transition: color 0.2s;
+}
+.official-link:hover { color: #d0e8ff; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--ink);
+  overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-inner { display: flex; padding: 0 1rem; min-width: max-content; }
+nav a {
+  display: flex; align-items: center; gap: 0.38em;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-m); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(255,255,255,0.38); text-decoration: none;
+  border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.2s, border-color 0.2s;
+}
+nav a:hover, nav a.active { color: #f0a8c8; border-color: var(--rose); }
+.nav-num { font-size: 0.52rem; opacity: 0.3; }
+
+/* ── MAIN ── */
+main { max-width: 940px; margin: 0 auto; padding: 0 1.5rem 7rem; }
+section { padding-top: 5rem; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+section.visible { opacity: 1; transform: none; }
+
+.sec-hd {
+  display: flex; align-items: baseline; gap: 1.1rem;
+  margin-bottom: 2rem; padding-bottom: 0.8rem;
+  border-bottom: 1.5px solid var(--border);
+  position: relative;
+}
+.sec-hd::after { content: ''; position: absolute; bottom: -1.5px; left: 0; width: 50px; height: 2px; background: var(--rose); }
+.sec-num { font-family: var(--font-m); font-size: 0.58rem; color: var(--rose); letter-spacing: 0.12em; flex-shrink: 0; }
+h2 { font-family: var(--font-h); font-size: clamp(1.3rem, 3vw, 1.85rem); font-weight: 700; color: var(--ink); }
+h3 { font-family: var(--font-h); font-size: 1.08rem; font-weight: 600; font-style: italic; color: var(--blue); margin: 2rem 0 0.65rem; }
+p { margin-bottom: 0.9rem; color: var(--ink2); }
+li { margin-bottom: 0.3rem; color: var(--ink2); }
+
+/* ── BLOCKS ── */
+.block {
+  border-left: 3px solid; border-radius: 0 var(--r) var(--r) 0;
+  padding: 1.1rem 1.4rem; margin: 1.1rem 0; position: relative;
+}
+.block::before {
+  content: attr(data-label);
+  position: absolute; top: -0.6rem; left: 1rem;
+  font-family: var(--font-m); font-size: 0.53rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.17em 0.58em; border-radius: 2px; color: #fff;
+}
+.block.def  { border-color: var(--blue);  background: var(--blue3); }
+.block.def::before  { background: var(--blue); }
+.block.thm  { border-color: var(--sage);  background: var(--sage2); }
+.block.thm::before  { background: var(--sage); }
+.block.demo { border-color: var(--plum);  background: var(--plum2); }
+.block.demo::before { background: var(--plum); }
+.block.cap  { border-color: var(--amber); background: var(--amber2); }
+.block.cap::before  { background: var(--amber); color: var(--ink); }
+.block.warn { border-color: var(--rose);  background: var(--rose3); }
+.block.warn::before { background: var(--rose); }
+
+details { margin: 0.8rem 0; }
+summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-m); font-size: 0.76rem; font-weight: 600;
+  color: var(--plum); padding: 0.44rem 0; user-select: none; transition: color 0.2s;
+}
+summary:hover { color: var(--rose); }
+summary::before { content: '▶'; font-size: 0.53rem; transition: transform 0.2s; }
+details[open] summary::before { transform: rotate(90deg); }
+.proof-body { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); padding: 1rem 1.4rem; margin-top: 0.4rem; font-size: 0.9rem; color: var(--ink2); }
+
+/* ── TABLES ── */
+.tbl-w { overflow-x: auto; margin: 1rem 0; border-radius: var(--r); border: 1px solid var(--border); box-shadow: var(--sh); }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+thead tr { background: var(--bg3); }
+th { padding: 0.65rem 0.9rem; font-family: var(--font-m); font-size: 0.59rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); font-weight: 600; text-align: left; border-bottom: 1px solid var(--border); }
+td { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border); color: var(--ink2); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--bg2); }
+
+/* ── GRAPH INTERACTIVE ── */
+.graph-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin: 1.2rem 0; box-shadow: var(--sh2); }
+.graph-bar {
+  background: var(--bg3); padding: 0.5rem 1rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-m); font-size: 0.59rem; color: var(--ink3); letter-spacing: 0.07em; text-transform: uppercase;
+}
+.graph-bar label { display: flex; align-items: center; gap: 0.35rem; font-size: 0.65rem; color: var(--ink2); }
+.graph-bar input, .graph-bar select {
+  font-family: var(--font-m); font-size: 0.7rem; background: var(--card); border: 1px solid var(--border);
+  border-radius: 3px; padding: 0.15rem 0.35rem; color: var(--ink);
+}
+.graph-bar input[type=number] { width: 60px; }
+canvas.graph { display: block; width: 100%; height: 280px; background: var(--card); }
+
+/* ── CALC ── */
+.calc {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.3rem 1.5rem; margin: 1.2rem 0; box-shadow: var(--sh);
+}
+.calc-title {
+  font-family: var(--font-m); font-size: 0.59rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5em;
+}
+.calc-title::before { content: '◈'; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-bottom: 0.8rem; }
+.controls label { font-size: 0.82rem; color: var(--ink2); display: flex; align-items: center; gap: 0.35rem; font-family: var(--font-m); }
+.controls input, .controls select {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 4px;
+  color: var(--ink); padding: 0.27rem 0.44rem; font-family: var(--font-m); font-size: 0.82rem;
+  transition: border-color 0.15s;
+}
+.controls input[type=number] { width: 72px; }
+.controls select { width: auto; }
+.controls input:focus, .controls select:focus { outline: none; border-color: var(--rose); }
+.result-box {
+  background: var(--bg2); border-radius: 6px; padding: 0.75rem 1rem;
+  font-family: var(--font-m); font-size: 0.84rem; color: var(--blue);
+  border: 1px solid var(--border); margin-top: 0.5rem; min-height: 2.4rem; line-height: 1.6;
+}
+
+/* ── PYTHON ── */
+.py-block { background: #111318; border: 1px solid #1c2030; border-radius: var(--r); margin: 1.2rem 0; overflow: hidden; box-shadow: var(--sh2); }
+.py-hd { background: #0a0c14; display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 1rem; border-bottom: 1px solid #1c2030; flex-wrap: wrap; gap: 0.4rem; }
+.py-dots { display: flex; gap: 5px; }
+.py-dot { width: 9px; height: 9px; border-radius: 50%; }
+.py-dot.r{background:#ff5f57;}.py-dot.y{background:#febc2e;}.py-dot.g{background:#28c840;}
+.py-meta { display: flex; align-items: center; gap: 0.5rem; margin-left: 0.5rem; }
+.py-title { font-family: var(--font-m); font-size: 0.7rem; color: #4a5880; }
+.py-badge { font-family: var(--font-m); font-size: 0.55rem; color: #3a4060; border: 1px solid #1c2030; border-radius: 2px; padding: 0.12em 0.45em; text-transform: uppercase; letter-spacing: 0.07em; }
+.py-acts { display: flex; gap: 0.35rem; }
+.btn-run { background: rgba(40,200,64,0.12); color: #28c840; border: 1px solid rgba(40,200,64,0.28); border-radius: 4px; padding: 0.26rem 0.62rem; font-family: var(--font-m); font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.btn-run:hover { background: rgba(40,200,64,0.24); }
+.btn-dl  { background: rgba(168,200,240,0.08); color: #a8c8f0; border: 1px solid rgba(168,200,240,0.2); border-radius: 4px; padding: 0.26rem 0.62rem; font-family: var(--font-m); font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.btn-dl:hover  { background: rgba(168,200,240,0.18); }
+.btn-rst { background: rgba(255,95,87,0.1); color: #ff5f57; border: 1px solid rgba(255,95,87,0.25); border-radius: 4px; padding: 0.26rem 0.62rem; font-family: var(--font-m); font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.btn-rst:hover { background: rgba(255,95,87,0.22); }
+textarea.py-code { display: block; width: 100%; background: transparent; border: none; outline: none; color: #cdd6f4; font-family: var(--font-m); font-size: 0.8rem; line-height: 1.65; padding: 1rem 1.2rem; resize: vertical; min-height: 175px; tab-size: 4; white-space: pre; overflow-x: auto; }
+.py-out { border-top: 1px solid #1c2030; padding: 0.75rem 1.2rem; font-family: var(--font-m); font-size: 0.78rem; color: #a6e3a1; min-height: 2.3rem; white-space: pre-wrap; display: none; }
+.py-out.active { display: block; }
+.py-out.error  { color: #f38ba8; }
+
+/* ── QCM ── */
+.qcm-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem; }
+.chrono { display: flex; align-items: center; gap: 0.65rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0.44rem 0.9rem; box-shadow: var(--sh); }
+.chrono-d { font-family: var(--font-m); font-size: 1rem; font-weight: 600; color: var(--rose); min-width: 4ch; }
+.score-v { font-family: var(--font-m); font-weight: 700; color: var(--sage); }
+.qcm-q { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 1.3rem 1.5rem; margin-bottom: 1.1rem; box-shadow: var(--sh); transition: border-color 0.3s; }
+.qcm-q.correct { border-color: var(--sage); background: var(--sage2); }
+.qcm-q.wrong   { border-color: var(--rose); background: var(--rose3); }
+.qcm-question  { font-size: 0.93rem; font-weight: 600; color: var(--ink); margin-bottom: 0.9rem; font-family: var(--font-h); font-style: italic; }
+.qcm-opts { display: flex; flex-direction: column; gap: 0.44rem; }
+.qcm-opt {
+  cursor: pointer; display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.54rem 0.85rem; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg2);
+  font-size: 0.87rem; color: var(--ink2); transition: all 0.12s;
+}
+.qcm-opt:hover:not(.disabled) { background: var(--blue3); border-color: var(--blue2); color: var(--blue); }
+.qcm-opt.selected { background: var(--blue3); border-color: var(--blue2); color: var(--blue); }
+.qcm-opt.correct  { background: var(--sage2); border-color: var(--sage); color: var(--sage); }
+.qcm-opt.wrong    { background: var(--rose3); border-color: var(--rose); color: var(--rose); }
+.qcm-opt.disabled { pointer-events: none; }
+.opt-l { font-family: var(--font-m); font-size: 0.65rem; font-weight: 700; width: 1.5em; height: 1.5em; display: flex; align-items: center; justify-content: center; background: var(--border); border-radius: 3px; flex-shrink: 0; }
+.qcm-fb { margin-top: 0.65rem; font-size: 0.82rem; color: var(--ink2); padding: 0.5rem 0.75rem; border-radius: 5px; background: var(--bg3); display: none; font-style: italic; font-family: var(--font-h); }
+.qcm-fb.active { display: block; }
+.qcm-acts { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.btn-p { cursor: pointer; background: var(--rose); color: #fff; border: none; border-radius: 6px; padding: 0.6rem 1.4rem; font-family: var(--font-m); font-size: 0.77rem; font-weight: 600; letter-spacing: 0.04em; transition: background 0.15s, transform 0.1s; }
+.btn-p:hover { background: var(--rose2); transform: translateY(-1px); }
+.btn-s { cursor: pointer; background: var(--card); color: var(--ink2); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 1.2rem; font-family: var(--font-m); font-size: 0.77rem; transition: background 0.15s; }
+.btn-s:hover { background: var(--bg3); }
+.qcm-res { background: var(--rose3); border: 1px solid var(--rose); border-radius: var(--r); padding: 1.5rem; text-align: center; display: none; margin-top: 1.4rem; }
+.qcm-res.active { display: block; }
+.res-sc  { font-family: var(--font-h); font-size: 2.4rem; font-weight: 700; color: var(--rose); }
+.res-msg { color: var(--ink2); margin-top: 0.5rem; font-style: italic; font-family: var(--font-h); font-size: 1.05rem; }
+
+/* ── CONTACT ── */
+.cg { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 1rem; margin-top: 1.4rem; }
+.cc { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 1.3rem; text-align: center; text-decoration: none; display: block; box-shadow: var(--sh); transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.cc:hover { border-color: var(--rose); transform: translateY(-2px); box-shadow: var(--sh2); }
+.cc img { width: 100px; height: 100px; border-radius: 6px; margin-bottom: 0.75rem; }
+.cc-t { font-size: 0.88rem; font-weight: 600; font-family: var(--font-h); color: var(--ink); margin-bottom: 0.25rem; }
+.cc-s { font-size: 0.76rem; color: var(--ink3); font-style: italic; font-family: var(--font-h); }
+.cc-l { font-size: 0.72rem; font-family: var(--font-m); color: var(--rose); margin-top: 0.4rem; display: block; }
+
+#py-status { position: fixed; bottom: 1.2rem; right: 1.2rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0.42rem 0.85rem; font-family: var(--font-m); font-size: 0.67rem; color: var(--ink3); z-index: 200; box-shadow: var(--sh); transition: opacity 0.5s; }
+#py-status.ready  { color: var(--sage); }
+#py-status.hidden { opacity: 0; pointer-events: none; }
+.hl   { color: var(--blue);  font-weight: 600; }
+.hl-r { color: var(--rose);  font-weight: 600; }
+.hl-g { color: var(--sage);  font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div id="py-status">⏳ Python — en attente</div>
+
+<header>
+  <div class="badge">Terminale · Spécialité Mathématiques · Analyse</div>
+  <h1>Limites des <em>fonctions</em></h1>
+  <p class="subtitle">Limite en un point · Limite à l'infini · Asymptotes · Comparaison · Continuité</p>
+  <a class="official-link"
+     href="https://eduscol.education.gouv.fr/sites/default/files/document/spe246annexe1158907pdf-84159.pdf"
+     target="_blank" rel="noopener">📄 Programme officiel Éduscol — Spécialité Terminale (p. 11) ↗</a>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#programme"><span class="nav-num">01</span> Programme</a>
+    <a href="#def"><span class="nav-num">02</span> Définitions</a>
+    <a href="#operations"><span class="nav-num">03</span> Opérations</a>
+    <a href="#comparaison"><span class="nav-num">04</span> Comparaison</a>
+    <a href="#asymptotes"><span class="nav-num">05</span> Asymptotes</span></a>
+    <a href="#continuite"><span class="nav-num">06</span> Continuité</a>
+    <a href="#demo"><span class="nav-num">07</span> Démonstrations</a>
+    <a href="#python"><span class="nav-num">08</span> Python</a>
+    <a href="#qcm"><span class="nav-num">09</span> QCM</a>
+    <a href="#contact"><span class="nav-num">10</span> Contact</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════ 01 PROGRAMME ══════════ -->
+<section id="programme">
+  <div class="sec-hd"><span class="sec-num">01</span><h2>Programme &amp; capacités attendues</h2></div>
+
+  <div class="block cap" data-label="Contenus — programme officiel p. 11">
+    <p>• Limite finie d'une fonction en un point (fini ou infini). Limite infinie d'une fonction en un point.</p>
+    <p>• Limites à gauche, limites à droite.</p>
+    <p>• Opérations sur les limites. Formes indéterminées.</p>
+    <p>• Théorèmes de comparaison : théorème des gendarmes, croissance comparée.</p>
+    <p>• Continuité en un point, sur un intervalle. Théorème des valeurs intermédiaires (TVI).</p>
+    <p style="margin:0">• Asymptotes verticales, horizontales, obliques.</p>
+  </div>
+
+  <div class="block cap" data-label="Capacités attendues">
+    <p>✦ Calculer ou déterminer la limite d'une fonction en un point ou à l'infini.</p>
+    <p>✦ Lever une forme indéterminée par factorisation, conjugaison ou croissance comparée.</p>
+    <p>✦ Déterminer les asymptotes d'une courbe et les justifier.</p>
+    <p>✦ Utiliser le TVI pour montrer l'existence d'une solution d'une équation \(f(x)=k\).</p>
+    <p style="margin:0">✦ Appliquer les théorèmes de comparaison pour trouver une limite.</p>
+  </div>
+</section>
+
+<!-- ══════════ 02 DÉFINITIONS ══════════ -->
+<section id="def">
+  <div class="sec-hd"><span class="sec-num">02</span><h2>Définitions des limites</h2></div>
+
+  <h3>Limite finie en un point fini</h3>
+  <div class="block def" data-label="Définition">
+    On dit que \(f\) a pour limite \(\ell\in\mathbb{R}\) en \(a\), et on écrit \(\displaystyle\lim_{x\to a}f(x)=\ell\), si :
+    \[\forall\varepsilon>0,\;\exists\eta>0,\;\forall x\in D_f,\;|x-a|<\eta\Rightarrow|f(x)-\ell|<\varepsilon\]
+    La limite ne dépend pas de \(f(a)\) (qui peut ne pas exister).
+  </div>
+
+  <h3>Limite à gauche et à droite</h3>
+  <div class="block def" data-label="Définition">
+    • \(\displaystyle\lim_{x\to a^-}f(x)=\ell^-\) : limite en \(a\) par valeurs <em>inférieures</em> (\(x<a\)).<br>
+    • \(\displaystyle\lim_{x\to a^+}f(x)=\ell^+\) : limite en \(a\) par valeurs <em>supérieures</em> (\(x>a\)).<br><br>
+    \(\displaystyle\lim_{x\to a}f(x)=\ell \iff \lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=\ell\)
+  </div>
+
+  <h3>Limite infinie en un point — asymptote verticale</h3>
+  <div class="block def" data-label="Définition">
+    \(\displaystyle\lim_{x\to a}f(x)=+\infty\) signifie : \(\forall M>0,\;\exists\eta>0,\;|x-a|<\eta\Rightarrow f(x)>M\).
+    <br>La droite \(x=a\) est alors une <span class="hl">asymptote verticale</span> à la courbe de \(f\).
+  </div>
+
+  <h3>Limite à l'infini</h3>
+  <div class="block def" data-label="Définition">
+    \(\displaystyle\lim_{x\to+\infty}f(x)=\ell\) signifie : \(\forall\varepsilon>0,\;\exists A>0,\;x>A\Rightarrow|f(x)-\ell|<\varepsilon\).
+    <br>Si \(\ell\) est fini, la droite \(y=\ell\) est une <span class="hl">asymptote horizontale</span>.
+  </div>
+
+  <h3>Visualiseur interactif de limites</h3>
+  <div class="graph-wrap">
+    <div class="graph-bar">
+      <span>Graphe interactif — limites et asymptotes</span>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center">
+        <label>Fonction :
+          <select id="gf-func" onchange="drawGraph()">
+            <option value="rat1">(x²−1)/(x−1)</option>
+            <option value="rat2">1/x</option>
+            <option value="rat3">(2x+1)/(x−2)</option>
+            <option value="exp1">e^(1/x)</option>
+            <option value="abs">(|x|)/x</option>
+            <option value="sin">sin(x)/x</option>
+            <option value="obl">(x²+x)/(x+2)</option>
+          </select>
+        </label>
+        <label>x min : <input type="number" id="gf-xmin" value="-6" oninput="drawGraph()"></label>
+        <label>x max : <input type="number" id="gf-xmax" value="6" oninput="drawGraph()"></label>
+      </div>
+    </div>
+    <canvas class="graph" id="canvas-graph"></canvas>
+  </div>
+
+  <h3>Limites usuelles</h3>
+  <div class="tbl-w">
+    <table>
+      <thead><tr><th>Fonction</th><th>Point</th><th>Limite</th><th>Remarque</th></tr></thead>
+      <tbody>
+        <tr><td>\(\dfrac{1}{x}\)</td><td>\(x\to 0^+\)</td><td>\(+\infty\)</td><td>AV \(x=0\)</td></tr>
+        <tr><td>\(\dfrac{1}{x}\)</td><td>\(x\to 0^-\)</td><td>\(-\infty\)</td><td>AV \(x=0\)</td></tr>
+        <tr><td>\(\dfrac{1}{x}\)</td><td>\(x\to\pm\infty\)</td><td>\(0\)</td><td>AH \(y=0\)</td></tr>
+        <tr><td>\(e^x\)</td><td>\(x\to+\infty\)</td><td>\(+\infty\)</td><td>Croissance comparée</td></tr>
+        <tr><td>\(e^x\)</td><td>\(x\to-\infty\)</td><td>\(0\)</td><td>AH \(y=0\)</td></tr>
+        <tr><td>\(\ln x\)</td><td>\(x\to 0^+\)</td><td>\(-\infty\)</td><td>AV \(x=0\)</td></tr>
+        <tr><td>\(\ln x\)</td><td>\(x\to+\infty\)</td><td>\(+\infty\)</td><td>Plus lent que \(x^k\)</td></tr>
+        <tr><td>\(x^n\)</td><td>\(x\to+\infty\)</td><td>\(+\infty\)</td><td>Si \(n>0\)</td></tr>
+        <tr><td>\(\sqrt{x}\)</td><td>\(x\to 0^+\)</td><td>\(0\)</td><td>Continue en 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════ 03 OPÉRATIONS ══════════ -->
+<section id="operations">
+  <div class="sec-hd"><span class="sec-num">03</span><h2>Opérations sur les limites</h2></div>
+
+  <h3>Règles de calcul</h3>
+  <div class="block thm" data-label="Théorème — Opérations">
+    Si \(\lim_{x\to a}f(x)=\ell\) et \(\lim_{x\to a}g(x)=m\) (finis), alors :
+    \[\lim(f+g)=\ell+m,\quad\lim(f\cdot g)=\ell m,\quad\lim\frac{f}{g}=\frac{\ell}{m}\;(m\neq 0)\]
+    Pour la composition : si \(\lim_{x\to a}f(x)=\ell\) et \(g\) continue en \(\ell\), alors \(\lim_{x\to a}g(f(x))=g(\ell)\).
+  </div>
+
+  <h3>Formes indéterminées</h3>
+  <div class="block warn" data-label="Formes indéterminées — cas à traiter">
+    Les formes suivantes ne permettent pas de conclure directement — elles nécessitent un traitement algébrique :
+    \[\frac{0}{0},\quad\frac{\infty}{\infty},\quad \infty-\infty,\quad 0\times\infty,\quad 1^\infty,\quad 0^0,\quad\infty^0\]
+  </div>
+
+  <h3>Méthodes de levée des formes indéterminées</h3>
+
+  <div class="block def" data-label="Méthode 1 — Factorisation">
+    <strong>FI \(\frac{0}{0}\) en un point \(a\) :</strong> factoriser numérateur et dénominateur par \((x-a)\).<br><br>
+    <strong>Exemple :</strong> \(\displaystyle\lim_{x\to 1}\frac{x^2-1}{x-1} = \lim_{x\to 1}\frac{(x-1)(x+1)}{x-1} = \lim_{x\to 1}(x+1) = 2\)
+  </div>
+
+  <div class="block def" data-label="Méthode 2 — Terme dominant">
+    <strong>FI \(\frac{\infty}{\infty}\) à l'infini :</strong> diviser par la plus grande puissance de \(x\).<br><br>
+    <strong>Exemple :</strong> \(\displaystyle\lim_{x\to+\infty}\frac{3x^2-x+1}{2x^2+5} = \lim_{x\to+\infty}\frac{3-\frac{1}{x}+\frac{1}{x^2}}{2+\frac{5}{x^2}} = \frac{3}{2}\)
+  </div>
+
+  <div class="block def" data-label="Méthode 3 — Conjugué">
+    <strong>FI \(\infty-\infty\) ou \(\frac{0}{0}\) avec racines :</strong> multiplier par la quantité conjuguée.<br><br>
+    <strong>Exemple :</strong> \(\displaystyle\lim_{x\to+\infty}\!\bigl(\sqrt{x+1}-\sqrt{x}\bigr) = \lim_{x\to+\infty}\frac{(x+1)-x}{\sqrt{x+1}+\sqrt{x}} = \lim_{x\to+\infty}\frac{1}{\sqrt{x+1}+\sqrt{x}} = 0\)
+  </div>
+
+  <div class="block def" data-label="Méthode 4 — Croissance comparée">
+    Pour les formes \(0\times\infty\) ou \(\frac{\infty}{\infty}\) mêlant \(e^x\), \(\ln x\), \(x^n\) :<br>
+    \[\lim_{x\to+\infty}\frac{x^n}{e^x}=0,\quad\lim_{x\to+\infty}\frac{\ln x}{x^n}=0,\quad\lim_{x\to 0^+}x\ln x=0\]
+    L'exponentielle <em>l'emporte</em> sur les polynômes, qui <em>l'emportent</em> sur le logarithme.
+  </div>
+
+  <h3>Calculateur de limites</h3>
+  <div class="calc">
+    <div class="calc-title">Calcul numérique approché d'une limite</div>
+    <div class="controls">
+      <label>Fonction \(f(x)\) :
+        <select id="lim-func" onchange="calcLim()">
+          <option value="rat1">(x²−1)/(x−1)</option>
+          <option value="rat2">1/x</option>
+          <option value="rat3">(2x+1)/(x−2)</option>
+          <option value="xlogx">x·ln|x|</option>
+          <option value="sinx">sin(x)/x</option>
+          <option value="expx">x·e^(−x)</option>
+          <option value="conj">√(x+1)−√x</option>
+          <option value="dom">x²/e^x</option>
+        </select>
+      </label>
+      <label>\(x\to\) <input type="number" id="lim-a" value="1" step="any" oninput="calcLim()"></label>
+      <label>Côté :
+        <select id="lim-side" onchange="calcLim()">
+          <option value="both">des deux côtés</option>
+          <option value="right">par la droite (+)</option>
+          <option value="left">par la gauche (−)</option>
+        </select>
+      </label>
+    </div>
+    <div class="result-box" id="lim-res"></div>
+  </div>
+</section>
+
+<!-- ══════════ 04 COMPARAISON ══════════ -->
+<section id="comparaison">
+  <div class="sec-hd"><span class="sec-num">04</span><h2>Théorèmes de comparaison</h2></div>
+
+  <h3>Théorème des gendarmes</h3>
+  <div class="block thm" data-label="Théorème des gendarmes">
+    Si sur un voisinage de \(a\) : \(g(x)\leq f(x)\leq h(x)\), et si \(\displaystyle\lim_{x\to a}g(x)=\lim_{x\to a}h(x)=\ell\), alors :
+    \[\lim_{x\to a}f(x)=\ell\]
+    Valable pour \(a\in\mathbb{R}\cup\{+\infty,-\infty\}\) et \(\ell\in\mathbb{R}\cup\{+\infty,-\infty\}\).
+  </div>
+
+  <div class="block def" data-label="Application classique">
+    \(\displaystyle\lim_{x\to+\infty}\frac{\sin x}{x}=0\) car \(-\frac{1}{x}\leq\frac{\sin x}{x}\leq\frac{1}{x}\) et \(\lim\frac{1}{x}=0\). \(\blacksquare\)
+  </div>
+
+  <h3>Croissance comparée — propriétés fondamentales</h3>
+  <div class="block thm" data-label="Croissance comparée">
+    Pour tout \(n\geq 1\) :
+    \[\lim_{x\to+\infty}\frac{e^x}{x^n}=+\infty,\quad\lim_{x\to-\infty}x^n e^x=0,\quad\lim_{x\to+\infty}\frac{\ln x}{x^n}=0,\quad\lim_{x\to 0^+}x^n\ln x=0\]
+    <strong>Hiérarchie :</strong> \(e^x\gg x^n\gg\ln x\) quand \(x\to+\infty\).
+  </div>
+
+  <details>
+    <summary>Démonstration — \(\lim_{x\to+\infty}\dfrac{e^x}{x} = +\infty\)</summary>
+    <div class="proof-body">
+      Pour \(x>0\) : \(e^x = \sum_{k=0}^{\infty}\dfrac{x^k}{k!}\geq\dfrac{x^2}{2}\).<br><br>
+      Donc \(\dfrac{e^x}{x}\geq\dfrac{x}{2}\to+\infty\).<br>
+      Par comparaison, \(\dfrac{e^x}{x}\to+\infty\). \(\blacksquare\)<br><br>
+      Le cas général \(\dfrac{e^x}{x^n}\to+\infty\) se déduit par \(\dfrac{e^x}{x^n}=\left(\dfrac{e^{x/n}}{x/n}\right)^n\cdot\dfrac{1}{n^n}\to+\infty\).
+    </div>
+  </details>
+
+  <details>
+    <summary>Démonstration — \(\lim_{x\to 0^+}x\ln x = 0\)</summary>
+    <div class="proof-body">
+      Poser \(t=-\ln x>0\) (donc \(x=e^{-t}\), et \(x\to 0^+\Leftrightarrow t\to+\infty\)).<br><br>
+      \(x\ln x = e^{-t}\cdot(-t) = -te^{-t}\to 0\) car \(\displaystyle\lim_{t\to+\infty}te^{-t}=0\) (croissance comparée). \(\blacksquare\)
+    </div>
+  </details>
+
+  <h3>Tableau de comparaison</h3>
+  <div class="tbl-w">
+    <table>
+      <thead><tr><th>Forme</th><th>Résultat</th><th>Méthode</th></tr></thead>
+      <tbody>
+        <tr><td>\(\dfrac{e^x}{x^n}\to?\) (\(x\to+\infty\))</td><td>\(+\infty\)</td><td>Croissance comparée</td></tr>
+        <tr><td>\(x^n e^x\to?\) (\(x\to-\infty\))</td><td>\(0\)</td><td>\(x\to-\infty\), subst. \(t=-x\)</td></tr>
+        <tr><td>\(\dfrac{\ln x}{x}\to?\) (\(x\to+\infty\))</td><td>\(0\)</td><td>Dérivée de \(\ln\)</td></tr>
+        <tr><td>\(x\ln x\to?\) (\(x\to 0^+\))</td><td>\(0\)</td><td>Substitution \(t=-\ln x\)</td></tr>
+        <tr><td>\(x^n\ln x\to?\) (\(x\to 0^+\))</td><td>\(0\)</td><td>Même méthode</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════ 05 ASYMPTOTES ══════════ -->
+<section id="asymptotes">
+  <div class="sec-hd"><span class="sec-num">05</span><h2>Asymptotes</h2></div>
+
+  <h3>Asymptote verticale</h3>
+  <div class="block def" data-label="Définition">
+    La droite \(x=a\) est une <strong>asymptote verticale</strong> (AV) à la courbe de \(f\) si :
+    \[\lim_{x\to a^+}|f(x)|=+\infty\quad\text{ou}\quad\lim_{x\to a^-}|f(x)|=+\infty\]
+  </div>
+
+  <h3>Asymptote horizontale</h3>
+  <div class="block def" data-label="Définition">
+    La droite \(y=\ell\) est une <strong>asymptote horizontale</strong> (AH) en \(+\infty\) si :
+    \[\lim_{x\to+\infty}f(x)=\ell\]
+    La courbe \(\mathcal{C}_f\) « s'approche » de cette droite sans nécessairement l'atteindre.
+  </div>
+
+  <h3>Asymptote oblique</h3>
+  <div class="block def" data-label="Définition">
+    La droite \(y=ax+b\) est une <strong>asymptote oblique</strong> (AO) en \(+\infty\) si :
+    \[\lim_{x\to+\infty}\bigl[f(x)-(ax+b)\bigr]=0\]
+    <strong>Méthode :</strong> calculer \(a=\lim_{x\to+\infty}\dfrac{f(x)}{x}\), puis \(b=\lim_{x\to+\infty}[f(x)-ax]\).
+  </div>
+
+  <details>
+    <summary>Exemple complet — asymptotes de \(f(x)=\dfrac{x^2+x}{x+2}\)</summary>
+    <div class="proof-body">
+      <strong>AV :</strong> \(x=-2\) car \(\lim_{x\to-2}\frac{x^2+x}{x+2}=\frac{4-2}{0}=\frac{2}{0}\to\pm\infty\).<br><br>
+      <strong>AH :</strong> \(\lim_{x\to+\infty}\frac{x^2+x}{x+2}=+\infty\) — pas d'AH.<br><br>
+      <strong>AO :</strong> \(a=\lim_{x\to+\infty}\frac{x^2+x}{x(x+2)}=\lim\frac{x+1}{x+2}=1\).<br>
+      \(b=\lim_{x\to+\infty}\left[\frac{x^2+x}{x+2}-x\right]=\lim_{x\to+\infty}\frac{x^2+x-x(x+2)}{x+2}=\lim_{x\to+\infty}\frac{-x}{x+2}=-1\).<br><br>
+      L'asymptote oblique est \(y=x-1\). \(\blacksquare\)
+    </div>
+  </details>
+
+  <h3>Calculateur d'asymptotes</h3>
+  <div class="calc">
+    <div class="calc-title">Asymptotes de fonctions rationnelles \(\frac{P(x)}{Q(x)}\)</div>
+    <div class="controls">
+      <label>Fonction :
+        <select id="asy-func" onchange="calcAsymptotes()">
+          <option value="f1">(2x+1)/(x−3)</option>
+          <option value="f2">(x²−4)/(x−2)</option>
+          <option value="f3">(x²+x)/(x+2)</option>
+          <option value="f4">1/(x²−1)</option>
+          <option value="f5">(x³)/(x²+1)</option>
+        </select>
+      </label>
+    </div>
+    <div class="result-box" id="asy-res"></div>
+  </div>
+</section>
+
+<!-- ══════════ 06 CONTINUITÉ & TVI ══════════ -->
+<section id="continuite">
+  <div class="sec-hd"><span class="sec-num">06</span><h2>Continuité &amp; Théorème des valeurs intermédiaires</h2></div>
+
+  <h3>Continuité en un point</h3>
+  <div class="block def" data-label="Définition">
+    \(f\) est <strong>continue en \(a\)</strong> si et seulement si :
+    \[\lim_{x\to a}f(x)=f(a)\]
+    soit \(f\) est définie en \(a\), la limite existe (finie), et elles sont égales.
+  </div>
+
+  <div class="block thm" data-label="Opérations — fonctions continues">
+    <p>• Somme, produit, quotient (si dénominateur \(\neq 0\)) de fonctions continues → continue.</p>
+    <p>• Composée de fonctions continues → continue.</p>
+    <p style="margin:0">• \(\exp\), \(\ln\) (sur \(\mathbb{R}^*_+\)), \(\sin\), \(\cos\), polynômes, fonctions puissance → continues sur leurs domaines.</p>
+  </div>
+
+  <h3>Théorème des valeurs intermédiaires (TVI)</h3>
+  <div class="block thm" data-label="Théorème fondamental — TVI">
+    Soit \(f\) continue sur \([a;b]\). Pour tout \(k\) compris entre \(f(a)\) et \(f(b)\) :
+    \[\exists c\in[a;b],\; f(c)=k\]
+    <strong>Corollaire :</strong> Si de plus \(f\) est <em>strictement monotone</em> sur \([a;b]\), alors \(c\) est <strong>unique</strong>.
+  </div>
+
+  <details>
+    <summary>Démonstration (admission au programme) — idée de la preuve</summary>
+    <div class="proof-body">
+      On utilise la <em>méthode de dichotomie</em> : on construit deux suites adjacentes qui encadrent \(c\).<br><br>
+      Posons \(a_0=a\), \(b_0=b\), \(m_0=\frac{a+b}{2}\).<br>
+      Si \(f(m_0)=k\), on a trouvé \(c\).<br>
+      Sinon, choisir le sous-intervalle \([a_0,m_0]\) ou \([m_0,b_0]\) selon que \(k\) est entre \(f(a_0)\) et \(f(m_0)\) ou entre \(f(m_0)\) et \(f(b_0)\).<br><br>
+      On obtient des suites adjacentes \((a_n)\) et \((b_n)\) convergeant vers un même \(c\). Par continuité de \(f\), \(f(c)=k\). \(\blacksquare\)
+    </div>
+  </details>
+
+  <h3>Application — méthode de dichotomie</h3>
+  <div class="block def" data-label="Algorithme de dichotomie">
+    Pour trouver un encadrement de la solution de \(f(x)=0\) sur \([a;b]\) (avec \(f(a)\cdot f(b)<0\)) :<br>
+    <ol style="margin:0.5rem 0 0 1.3rem">
+      <li>Calculer \(m=\frac{a+b}{2}\).</li>
+      <li>Si \(f(a)\cdot f(m)<0\) : remplacer \(b\) par \(m\).</li>
+      <li>Sinon : remplacer \(a\) par \(m\).</li>
+      <li>Répéter jusqu'à \(b-a<\text{précision}\).</li>
+    </ol>
+  </div>
+
+  <h3>Calculateur — TVI &amp; dichotomie</h3>
+  <div class="calc">
+    <div class="calc-title">Existence d'une solution par le TVI</div>
+    <div class="controls">
+      <label>Fonction :
+        <select id="tvi-func" onchange="calcTVI()">
+          <option value="cubic">x³ − 2</option>
+          <option value="cos">cos(x) − x</option>
+          <option value="exp">e^x − 3</option>
+          <option value="log">ln(x) + 1</option>
+          <option value="poly">x⁴ − 3x + 1</option>
+        </select>
+      </label>
+    </div>
+    <div class="controls">
+      <label>\(a\)=<input type="number" id="tvi-a" value="1" step="0.1" oninput="calcTVI()"></label>
+      <label>\(b\)=<input type="number" id="tvi-b" value="2" step="0.1" oninput="calcTVI()"></label>
+      <label>Précision : <input type="number" id="tvi-eps" value="0.001" step="0.0001" oninput="calcTVI()"></label>
+    </div>
+    <div class="result-box" id="tvi-res"></div>
+  </div>
+</section>
+
+<!-- ══════════ 07 DÉMONSTRATIONS ══════════ -->
+<section id="demo">
+  <div class="sec-hd"><span class="sec-num">07</span><h2>Démonstrations exemplaires du programme</h2></div>
+
+  <h3>Démo 1 — \(\lim_{x\to+\infty}\dfrac{e^x}{x}=+\infty\) (croissance comparée)</h3>
+  <div class="block demo" data-label="Démonstration">
+    Pour \(x>0\) : \(e^x\geq 1+x+\dfrac{x^2}{2}\geq\dfrac{x^2}{2}\) (développement en série entière, tous termes positifs).<br><br>
+    Donc \(\dfrac{e^x}{x}\geq\dfrac{x}{2}\to+\infty\). Par comparaison, \(\dfrac{e^x}{x}\to+\infty\). \(\blacksquare\)
+  </div>
+
+  <h3>Démo 2 — \(\lim_{x\to 0^+}x\ln x=0\)</h3>
+  <div class="block demo" data-label="Démonstration">
+    Substitution \(t=-\ln x>0\) (valide pour \(x\in(0,1)\), \(x\to 0^+\Leftrightarrow t\to+\infty\)) :<br><br>
+    \(x\ln x=e^{-t}\cdot(-t)=-te^{-t}\)<br><br>
+    Or \(\dfrac{te^{-t}}{1}=\dfrac{t}{e^t}\to 0\) par croissance comparée. Donc \(x\ln x\to 0\). \(\blacksquare\)
+  </div>
+
+  <h3>Démo 3 — La limite de \(\dfrac{\sin x}{x}\) en 0 vaut 1 (hors programme, mais instructif)</h3>
+  <div class="block demo" data-label="Démonstration géométrique">
+    Pour \(0<x<\pi/2\), en comparant aires : aire triangle \(\leq\) aire secteur \(\leq\) aire triangle :<br><br>
+    \[\frac{1}{2}\sin x\cos x\leq\frac{x}{2}\leq\frac{1}{2}\tan x\]
+    En divisant par \(\frac{1}{2}\sin x\) : \(\cos x\leq\dfrac{x}{\sin x}\leq\dfrac{1}{\cos x}\).<br><br>
+    Comme \(\cos x\to 1\) quand \(x\to 0\), par gendarmes \(\dfrac{x}{\sin x}\to 1\), donc \(\dfrac{\sin x}{x}\to 1\). \(\blacksquare\)
+  </div>
+
+  <h3>Démo 4 — Théorème des gendarmes pour les fonctions</h3>
+  <div class="block demo" data-label="Démonstration">
+    Soit \(g(x)\leq f(x)\leq h(x)\) au voisinage de \(a\) et \(\lim g=\lim h=\ell\). Soit \(\varepsilon>0\).<br><br>
+    \(\exists\eta_1,\;|x-a|<\eta_1\Rightarrow|g(x)-\ell|<\varepsilon\), donc \(g(x)>\ell-\varepsilon\).<br>
+    \(\exists\eta_2,\;|x-a|<\eta_2\Rightarrow|h(x)-\ell|<\varepsilon\), donc \(h(x)<\ell+\varepsilon\).<br><br>
+    Pour \(\eta=\min(\eta_1,\eta_2)\) : \(\ell-\varepsilon<g(x)\leq f(x)\leq h(x)<\ell+\varepsilon\), soit \(|f(x)-\ell|<\varepsilon\). \(\blacksquare\)
+  </div>
+</section>
+
+<!-- ══════════ 08 PYTHON ══════════ -->
+<section id="python">
+  <div class="sec-hd"><span class="sec-num">08</span><h2>Algorithmes Python</h2></div>
+
+  <!-- PY 1 -->
+  <div class="py-block" id="py1">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">calcul_limites.py</span><span class="py-badge">Programme officiel</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py1')">▶ Exécuter</button>
+        <button class="btn-dl"  onclick="dlPy('py1')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py1')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py1-code">"""
+Calcul numérique approché de limites de fonctions.
+"""
+import math
+
+def limite_numerique(f, a, cote='droite', pas_init=0.1, n_iter=8):
+    """
+    Approche numérique de lim_{x→a} f(x).
+    cote = 'droite', 'gauche', ou 'infini'
+    """
+    resultats = []
+    if cote == 'infini':
+        x = 10
+        for _ in range(n_iter):
+            try:
+                y = f(x)
+                resultats.append((x, y))
+            except:
+                resultats.append((x, None))
+            x *= 10
+    else:
+        delta = pas_init
+        for _ in range(n_iter):
+            x = a + delta if cote == 'droite' else a - delta
+            try:
+                y = f(x)
+                resultats.append((x, y))
+            except (ZeroDivisionError, ValueError, OverflowError):
+                resultats.append((x, None))
+            delta /= 10
+    return resultats
+
+def afficher_limite(nom, f, a, cote='droite'):
+    print(f"\n{nom}  (x→{a}{'+' if cote=='droite' else '-' if cote=='gauche' else ''}) :")
+    res = limite_numerique(f, a, cote)
+    for x, y in res:
+        if y is not None:
+            print(f"  f({x:.2e}) = {y:.8f}")
+        else:
+            print(f"  f({x:.2e}) = indéfini")
+
+# ── Exemples ──────────────────────────────────────────
+# 1. (x²-1)/(x-1) → 2 en x=1
+afficher_limite("(x²-1)/(x-1)", lambda x: (x**2-1)/(x-1), 1, 'droite')
+
+# 2. 1/x → +∞ en 0⁺
+afficher_limite("1/x", lambda x: 1/x, 0, 'droite')
+
+# 3. x·ln(x) → 0 en 0⁺
+afficher_limite("x·ln(x)", lambda x: x*math.log(x), 0, 'droite')
+
+# 4. e^x / x → +∞
+afficher_limite("e^x / x", lambda x: math.exp(x)/x, 0, 'infini')
+
+# 5. (sqrt(x+1) - sqrt(x)) → 0
+afficher_limite("√(x+1)−√x", lambda x: math.sqrt(x+1)-math.sqrt(x), 0, 'infini')</textarea>
+    <div class="py-out" id="py1-out"></div>
+  </div>
+
+  <!-- PY 2 -->
+  <div class="py-block" id="py2">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">dichotomie_tvi.py</span><span class="py-badge">Programme officiel</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py2')">▶ Exécuter</button>
+        <button class="btn-dl"  onclick="dlPy('py2')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py2')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py2-code">"""
+Méthode de dichotomie — programme officiel Terminale.
+Recherche d'une solution de f(x)=0 sur [a,b].
+"""
+import math
+
+def dichotomie(f, a, b, precision=1e-6, verbose=True):
+    """
+    Algorithme de dichotomie pour f(x)=0 sur [a,b].
+    Requiert f(a)*f(b) < 0 (TVI).
+    """
+    assert f(a) * f(b) < 0, "f(a) et f(b) doivent être de signes opposés (TVI)"
+    iterations = 0
+    while b - a > precision:
+        m = (a + b) / 2
+        if verbose and iterations < 10:
+            print(f"  iter {iterations:3d}: [{a:.8f}, {b:.8f}], m={m:.8f}, f(m)={f(m):.2e}")
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+        iterations += 1
+    c = (a + b) / 2
+    return c, iterations
+
+# ── x³ - 2 = 0  (solution = ∛2) ──────────────────────
+print("=== x³ - 2 = 0 sur [1, 2] ===")
+f1 = lambda x: x**3 - 2
+c1, it1 = dichotomie(f1, 1, 2, 1e-8)
+print(f"  Solution approchée : c ≈ {c1:.10f}")
+print(f"  Vérification f(c) = {f1(c1):.2e}")
+print(f"  Théorique ∛2 = {2**(1/3):.10f}")
+print(f"  Nombre d'itérations : {it1}")
+print()
+
+# ── cos(x) = x sur [0, π/2] ───────────────────────────
+print("=== cos(x) - x = 0 sur [0, π/2] ===")
+f2 = lambda x: math.cos(x) - x
+c2, it2 = dichotomie(f2, 0, math.pi/2, 1e-8, verbose=False)
+print(f"  Solution (point fixe du cosinus) : c ≈ {c2:.10f}")
+print(f"  Vérification : cos({c2:.6f}) = {math.cos(c2):.10f}")
+print()
+
+# ── Nombre d'itérations nécessaires ───────────────────
+print("=== Estimation du nombre d'itérations ===")
+import math as m
+for prec in [0.1, 0.01, 1e-4, 1e-6, 1e-10]:
+    n = m.ceil(m.log2(1/prec))
+    print(f"  Précision {prec:.0e} : environ {n} itérations (car 2^{n} ≈ {2**n:.0f} > 1/prec={1/prec:.0f})")</textarea>
+    <div class="py-out" id="py2-out"></div>
+  </div>
+
+  <!-- PY 3 -->
+  <div class="py-block" id="py3">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">asymptotes.py</span><span class="py-badge">Programme officiel</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py3')">▶ Exécuter</button>
+        <button class="btn-dl"  onclick="dlPy('py3')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py3')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py3-code">"""
+Étude numérique des asymptotes.
+"""
+import math
+
+def etude_asymptote_horizontale(f, M=1e8):
+    """Valeur approchée de la limite en +∞ et -∞."""
+    try:
+        lim_plus = f(M)
+        lim_moins = f(-M)
+    except:
+        return None, None
+    return lim_plus, lim_moins
+
+def etude_asymptote_verticale(f, a, eps=1e-3):
+    """Comportement de f au voisinage de a."""
+    try:
+        g = f(a + eps)
+        d = f(a - eps)
+        return g, d
+    except:
+        return None, None
+
+def asymptote_oblique(f, M=1e6):
+    """Coefficients a et b d'une AO y=ax+b (si elle existe)."""
+    try:
+        a = f(M) / M
+        b = f(M) - a * M
+        return a, b
+    except:
+        return None, None
+
+# ── f(x) = (2x+1)/(x-3) ──────────────────────────────
+print("=== f(x) = (2x+1)/(x−3) ===")
+f1 = lambda x: (2*x+1)/(x-3)
+lp, lm = etude_asymptote_horizontale(f1)
+print(f"  Limite en +∞ : {lp:.6f}  → AH y=2")
+print(f"  Limite en -∞ : {lm:.6f}  → AH y=2")
+g, d = etude_asymptote_verticale(f1, 3)
+print(f"  f(3+ε) = {g:.2e}  → +∞")
+print(f"  f(3-ε) = {d:.2e}  → -∞  → AV x=3")
+print()
+
+# ── f(x) = (x²+x)/(x+2) ─────────────────────────────
+print("=== f(x) = (x²+x)/(x+2) ===")
+f2 = lambda x: (x**2+x)/(x+2)
+a, b = asymptote_oblique(f2)
+print(f"  a = lim f(x)/x ≈ {a:.6f}  → a=1")
+print(f"  b = lim (f(x)-ax) ≈ {b:.6f}  → b=-1")
+print(f"  Asymptote oblique : y = x - 1")
+
+# Vérification : f(x)-(x-1)
+ech = [10, 100, 1000, 10000]
+print("  Vérification f(x)-(x-1) → 0 :")
+for x in ech:
+    diff = f2(x)-(x-1)
+    print(f"    x={x:6d}: f(x)-(x-1) = {diff:.6f}")
+print()
+
+# ── Croissance comparée ────────────────────────────────
+print("=== Croissance comparée ===")
+print("e^x / x^5 → +∞ :")
+for x in [5, 10, 20, 50]:
+    try:
+        r = math.exp(x) / x**5
+        print(f"  x={x:3d}: e^x/x^5 = {r:.4e}")
+    except OverflowError:
+        print(f"  x={x}: overflow → clairement +∞")
+
+print("\nx·ln(x) → 0 par x→0⁺ :")
+for x in [0.1, 0.01, 0.001, 1e-6]:
+    r = x * math.log(x)
+    print(f"  x={x:.0e}: x·ln(x) = {r:.8f}")</textarea>
+    <div class="py-out" id="py3-out"></div>
+  </div>
+
+  <!-- PY 4 -->
+  <div class="py-block" id="py4">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">gendarmes_comparaison.py</span><span class="py-badge">Programme officiel</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py4')">▶ Exécuter</button>
+        <button class="btn-dl"  onclick="dlPy('py4')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py4')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py4-code">"""
+Théorèmes de comparaison et gendarmes — vérifications numériques.
+"""
+import math
+
+def verifier_gendarmes(f, g, h, points, nom=""):
+    """Vérifie g(x) ≤ f(x) ≤ h(x) pour les x donnés."""
+    print(f"\n=== Gendarmes : {nom} ===")
+    print(f"{'x':>10}  {'g(x)':>14}  {'f(x)':>14}  {'h(x)':>14}  {'g≤f≤h':>8}")
+    for x in points:
+        try:
+            gv, fv, hv = g(x), f(x), h(x)
+            ok = gv <= fv <= hv
+            print(f"{x:10.4f}  {gv:14.8f}  {fv:14.8f}  {hv:14.8f}  {'✓' if ok else '✗':>8}")
+        except Exception as e:
+            print(f"{x:10.4f}  ERREUR: {e}")
+
+import numpy as np_like
+
+# 1. sin(x)/x encadrée entre -1/x et 1/x pour x>0
+xs = [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 100.0]
+verifier_gendarmes(
+    f=lambda x: math.sin(x)/x,
+    g=lambda x: -1/x,
+    h=lambda x: 1/x,
+    points=xs,
+    nom="-1/x ≤ sin(x)/x ≤ 1/x  →  lim=0"
+)
+
+# 2. x²·sin(1/x²) encadrée par -x² et x² → 0
+xs2 = [0.5, 0.1, 0.05, 0.01, 0.001]
+verifier_gendarmes(
+    f=lambda x: x**2 * math.sin(1/x**2) if x != 0 else 0,
+    g=lambda x: -x**2,
+    h=lambda x: x**2,
+    points=xs2,
+    nom="-x² ≤ x²·sin(1/x²) ≤ x²  →  lim=0 en x=0"
+)
+
+print("\n=== Vérification croissance comparée ===")
+print("Hiérarchie : ln(x) << x << e^x en +∞")
+for x in [10, 50, 100]:
+    lnx = math.log(x)
+    ex = math.exp(min(x, 700))  # éviter overflow
+    print(f"  x={x:4d}: ln(x)={lnx:.3f}, x={x}, e^x≈{ex:.2e}")
+    print(f"         ln(x)/x = {lnx/x:.6f}  → 0")
+    if x <= 100:
+        print(f"         x/e^x = {x/math.exp(x):.2e}  → 0")</textarea>
+    <div class="py-out" id="py4-out"></div>
+  </div>
+
+  <!-- PY 5 bac à sable -->
+  <div class="py-block" id="py5">
+    <div class="py-hd">
+      <div style="display:flex;align-items:center">
+        <div class="py-dots"><div class="py-dot r"></div><div class="py-dot y"></div><div class="py-dot g"></div></div>
+        <div class="py-meta"><span class="py-title">bac_a_sable.py</span><span class="py-badge">Libre</span></div>
+      </div>
+      <div class="py-acts">
+        <button class="btn-run" onclick="runPy('py5')">▶ Exécuter</button>
+        <button class="btn-dl"  onclick="dlPy('py5')">⬇ .py</button>
+        <button class="btn-rst" onclick="rstPy('py5')">↺</button>
+      </div>
+    </div>
+    <textarea class="py-code" id="py5-code">import math
+
+# ── Zone libre ─────────────────────────────────────────
+# Étude complète : f(x) = (x² − 3x + 2) / (x² − 1)
+
+def f(x):
+    return (x**2 - 3*x + 2) / (x**2 - 1)
+
+# Factorisation : (x-1)(x-2) / [(x-1)(x+1)] = (x-2)/(x+1) pour x≠1
+def g(x):
+    return (x - 2) / (x + 1)  # forme simplifiée
+
+print("=== f(x) = (x²-3x+2)/(x²-1) ===")
+print()
+print("Factorisation : (x-1)(x-2) / [(x-1)(x+1)]")
+print("Pour x≠1 : f(x) = (x-2)/(x+1)")
+print()
+
+# Limite en x=1 (forme 0/0 levée par factorisation)
+print("Limite en x=1 (FI 0/0) :")
+for dx in [0.1, 0.01, 0.001, 1e-6]:
+    x1 = 1 + dx
+    x2 = 1 - dx
+    try:
+        print(f"  f(1+{dx}) = {f(x1):.6f}  g(1+{dx}) = {g(x1):.6f}")
+    except:
+        print(f"  f(1+{dx}) : division par zéro")
+print(f"  lim en x=1 = {g(1):.6f}  (= (1-2)/(1+1) = -1/2)")
+print()
+
+# Asymptotes
+print("Asymptotes :")
+print(f"  AV en x=-1 : f(−1+ε)={g(-1+0.001):.2e} → ±∞")
+print(f"  AH en ±∞ : f(x)→ {g(1e8):.8f} → 1")
+print()
+
+# Signe de f
+print("Tableau de signes simplifié (x≠1) :")
+points = [-3, -2, -0.5, 0, 0.5, 1.5, 2, 3, 5]
+for x in points:
+    try:
+        v = g(x)
+        print(f"  g({x:5}) = {v:8.4f}  > 0 : {v>0}")
+    except:
+        pass
+</textarea>
+    <div class="py-out" id="py5-out"></div>
+  </div>
+</section>
+
+<!-- ══════════ 09 QCM ══════════ -->
+<section id="qcm">
+  <div class="sec-hd"><span class="sec-num">09</span><h2>QCM interactif</h2></div>
+
+  <div class="qcm-top">
+    <div class="chrono">
+      <span style="font-size:0.75rem;color:var(--ink3)">⏱</span>
+      <span class="chrono-d" id="c-d">00:00</span>
+      <button class="btn-s" id="btn-c" onclick="toggleC()" style="padding:0.24rem 0.58rem;font-size:0.7rem;">Pause</button>
+      <button class="btn-s" onclick="resetC()" style="padding:0.24rem 0.58rem;font-size:0.7rem;">↺</button>
+    </div>
+    <div><span style="font-size:0.82rem;color:var(--ink3)">Score : </span><span class="score-v" id="sc-v">0 / 0</span></div>
+  </div>
+
+  <div id="qcm-c"></div>
+
+  <div class="qcm-acts">
+    <button class="btn-p" onclick="submitQCM()">Valider le QCM</button>
+    <button class="btn-s" onclick="newQCM()">↺ Nouveau QCM</button>
+  </div>
+
+  <div class="qcm-res" id="qcm-r">
+    <div class="res-sc" id="r-sc"></div>
+    <div class="res-msg" id="r-msg"></div>
+    <br>
+    <button class="btn-p" onclick="newQCM()">↺ Nouveau QCM</button>
+  </div>
+</section>
+
+<!-- ══════════ 10 CONTACT ══════════ -->
+<section id="contact">
+  <div class="sec-hd"><span class="sec-num">10</span><h2>Prendre rendez-vous</h2></div>
+
+  <div class="cg">
+    <a class="cc" href="https://docs.google.com/forms/d/e/1FAIpQLSfiOvJG1wicFQY8EQufqy5YxGgTPSFPxdyb-OAtk95SUGxWFA/viewform" target="_blank" rel="noopener">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=b04070&bgcolor=ffffff&data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSfiOvJG1wicFQY8EQufqy5YxGgTPSFPxdyb-OAtk95SUGxWFA%2Fviewform" alt="QR Formulaire">
+      <div class="cc-t">📋 Formulaire de retour</div>
+      <div class="cc-s">Avis, erreur ou question</div>
+      <span class="cc-l">Google Forms ↗</span>
+    </a>
+    <a class="cc" href="https://calendly.com/didaskalosmanthanon/30min" target="_blank" rel="noopener">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=3a7a5c&bgcolor=ffffff&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2F30min" alt="QR Élèves">
+      <div class="cc-t">🎓 Élèves — 30 min</div>
+      <div class="cc-s">Créneau individuel de soutien</div>
+      <span class="cc-l">Calendly ↗</span>
+    </a>
+    <a class="cc" href="https://calendly.com/didaskalosmanthanon/appel-pro-formation-ou-collaboration-45-min" target="_blank" rel="noopener">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=8a5c10&bgcolor=ffffff&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2Fappel-pro-formation-ou-collaboration-45-min" alt="QR Prof">
+      <div class="cc-t">🏫 Professeurs — 45 min</div>
+      <div class="cc-s">Formation, collaboration</div>
+      <span class="cc-l">Calendly ↗</span>
+    </a>
+    <a class="cc" href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank" rel="noopener">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=603080&bgcolor=ffffff&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2Fpoint-parents-presentation-de-l-outil-15-min" alt="QR Parents">
+      <div class="cc-t">👨‍👩‍👧 Parents — 15 min</div>
+      <div class="cc-s">Présentation &amp; suivi</div>
+      <span class="cc-l">Calendly ↗</span>
+    </a>
+  </div>
+
+  <p style="text-align:center;margin-top:2rem;font-size:0.78rem;color:var(--ink3);font-style:italic;font-family:var(--font-h);">
+    Terminale · Spécialité Mathématiques ·
+    <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe246annexe1158907pdf-84159.pdf"
+       target="_blank" style="color:var(--rose);text-decoration:none;">Programme officiel Éduscol</a>
+    — Limites des fonctions (p. 11)
+  </p>
+</section>
+</main>
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+// ── HELPERS ──────────────────────────────────────────
+const R4 = v => isFinite(v) ? Math.round(v*10000)/10000 : v > 0 ? '+∞' : '-∞';
+const fN  = v => v < 0 ? `(${v})` : `${v}`;
+const fSq = v => v < 0 ? `(${v})^2` : `${v}^2`;
+
+// ── FUNCTION REGISTRY ──────────────────────────────────
+const FUNCS = {
+  rat1:  { f: x => (x*x-1)/(x-1),        str: '(x²−1)/(x−1)',   singularities: [1] },
+  rat2:  { f: x => 1/x,                   str: '1/x',            singularities: [0] },
+  rat3:  { f: x => (2*x+1)/(x-2),        str: '(2x+1)/(x−2)',  singularities: [2] },
+  exp1:  { f: x => Math.exp(1/x),         str: 'e^(1/x)',        singularities: [0] },
+  abs:   { f: x => Math.abs(x)/x,         str: '|x|/x',          singularities: [0] },
+  sin:   { f: x => x===0?1:Math.sin(x)/x, str: 'sin(x)/x',      singularities: [] },
+  obl:   { f: x => (x*x+x)/(x+2),        str: '(x²+x)/(x+2)',  singularities: [-2] },
+  xlogx: { f: x => x<=0?NaN:x*Math.log(x), str: 'x·ln(x)',      singularities: [] },
+  sinx:  { f: x => x===0?1:Math.sin(x)/x, str: 'sin(x)/x',     singularities: [] },
+  expx:  { f: x => x*Math.exp(-x),        str: 'x·e^(−x)',      singularities: [] },
+  conj:  { f: x => Math.sqrt(x+1)-Math.sqrt(x), str: '√(x+1)−√x', singularities: [] },
+  dom:   { f: x => x*x/Math.exp(x),       str: 'x²/e^x',        singularities: [] },
+};
+
+// ── GRAPH ────────────────────────────────────────────
+function drawGraph() {
+  const canvas = document.getElementById('canvas-graph');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 880, H = canvas.offsetHeight || 280;
+  canvas.width = W; canvas.height = H;
+  const fname = document.getElementById('gf-func').value;
+  const xmin  = +document.getElementById('gf-xmin').value || -6;
+  const xmax  = +document.getElementById('gf-xmax').value || 6;
+  const { f, singularities } = FUNCS[fname] || FUNCS.rat1;
+
+  const pad = { l: 45, r: 20, t: 18, b: 35 };
+  const gW = W - pad.l - pad.r, gH = H - pad.t - pad.b;
+
+  // Sample points
+  const N = W * 2;
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    const x = xmin + i/N*(xmax - xmin);
+    const nearSing = singularities.some(s => Math.abs(x-s) < (xmax-xmin)/N*3);
+    if (nearSing) { pts.push(null); continue; }
+    try {
+      const y = f(x);
+      pts.push(isFinite(y) && Math.abs(y) < 40 ? { x, y } : null);
+    } catch { pts.push(null); }
+  }
+
+  const validYs = pts.filter(Boolean).map(p => p.y);
+  const ymin = Math.max(-25, Math.min(...validYs, -0.5));
+  const ymax = Math.min(25,  Math.max(...validYs, 0.5));
+
+  const toX = x => pad.l + (x-xmin)/(xmax-xmin)*gW;
+  const toY = y => pad.t + gH - (y-ymin)/(ymax-ymin)*gH;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = '#dde1e8'; ctx.lineWidth = 0.8;
+  for (let gx = Math.ceil(xmin); gx <= Math.floor(xmax); gx++) {
+    const x = toX(gx);
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t+gH); ctx.stroke();
+    if (gx !== 0) { ctx.fillStyle = '#7a8499'; ctx.font = '9px Roboto Mono,monospace'; ctx.fillText(gx, x-4, pad.t+gH+12); }
+  }
+  for (let gy = Math.ceil(ymin); gy <= Math.floor(ymax); gy++) {
+    const y = toY(gy);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l+gW, y); ctx.stroke();
+    if (gy !== 0) { ctx.fillStyle = '#7a8499'; ctx.font = '9px Roboto Mono,monospace'; ctx.fillText(gy, 2, y+3); }
+  }
+
+  // Axes
+  if (ymin < 0 && ymax > 0) {
+    const y0 = toY(0);
+    ctx.strokeStyle = '#18202c'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad.l, y0); ctx.lineTo(pad.l+gW, y0); ctx.stroke();
+    ctx.fillStyle = '#18202c'; ctx.font = '10px Roboto Mono,monospace'; ctx.fillText('0', pad.l-16, y0+3);
+  }
+  if (xmin < 0 && xmax > 0) {
+    const x0 = toX(0);
+    ctx.strokeStyle = '#18202c'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, pad.t+gH); ctx.stroke();
+  }
+
+  // Asymptotes verticales
+  singularities.forEach(s => {
+    if (s >= xmin && s <= xmax) {
+      const xs = toX(s);
+      ctx.strokeStyle = 'rgba(176,64,112,0.5)'; ctx.lineWidth = 1.2; ctx.setLineDash([5,3]);
+      ctx.beginPath(); ctx.moveTo(xs, pad.t); ctx.lineTo(xs, pad.t+gH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#b04070'; ctx.font = '9px Roboto Mono,monospace'; ctx.fillText(`x=${s}`, xs+3, pad.t+12);
+    }
+  });
+
+  // Curve
+  ctx.strokeStyle = '#2050a0'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  let penUp = true;
+  pts.forEach(p => {
+    if (!p) { penUp = true; return; }
+    const px = toX(p.x), py = toY(p.y);
+    penUp ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    penUp = false;
+  });
+  ctx.stroke();
+
+  // Label
+  const fn = FUNCS[fname];
+  ctx.fillStyle = '#2050a0'; ctx.font = 'bold 11px Roboto Mono,monospace';
+  ctx.fillText(`y = ${fn ? fn.str : fname}`, pad.l+6, pad.t+14);
+}
+window.addEventListener('resize', drawGraph);
+setTimeout(drawGraph, 100);
+
+// ── CALCULATEUR LIMITES ───────────────────────────────
+function evalFunc(fname, x) {
+  const eps = 1e-12;
+  switch(fname) {
+    case 'rat1': return Math.abs(x-1)<eps ? NaN : (x*x-1)/(x-1);
+    case 'rat2': return 1/x;
+    case 'rat3': return Math.abs(x-2)<eps ? NaN : (2*x+1)/(x-2);
+    case 'xlogx': return x<=0 ? NaN : x*Math.log(x);
+    case 'sinx':  return Math.abs(x)<eps ? 1 : Math.sin(x)/x;
+    case 'expx':  return x*Math.exp(-x);
+    case 'conj':  return x<0 ? NaN : Math.sqrt(x+1)-Math.sqrt(x);
+    case 'dom':   return x*x/Math.exp(x);
+    default: return NaN;
+  }
+}
+
+function calcLim() {
+  const fname = document.getElementById('lim-func').value;
+  const a     = +document.getElementById('lim-a').value;
+  const side  = document.getElementById('lim-side').value;
+  const el    = document.getElementById('lim-res');
+
+  const steps = [1e-1, 1e-2, 1e-3, 1e-5, 1e-8, 1e-11];
+  let lines = [];
+
+  if (side === 'right' || side === 'both') {
+    steps.forEach(d => {
+      const x = a === Infinity ? 1e2 * (1/d) : a + d;
+      const y = evalFunc(fname, x);
+      lines.push(`x=${R4(x)} → f=${R4(y)}`);
+    });
+  }
+  if (side === 'left' || side === 'both') {
+    if (side === 'both') lines.push('---');
+    steps.forEach(d => {
+      const x = a - d;
+      const y = evalFunc(fname, x);
+      lines.push(`x=${R4(x)} → f=${R4(y)}`);
+    });
+  }
+  el.textContent = lines.join('   |   ');
+}
+calcLim();
+
+// ── CALCULATEUR ASYMPTOTES ────────────────────────────
+const ASYFUNCS = {
+  f1: { f: x => (2*x+1)/(x-3),     str:'(2x+1)/(x−3)',     av:[3],  ah:[2],  ao:null },
+  f2: { f: x => (x*x-4)/(x-2),     str:'(x²−4)/(x−2)',     av:null, ah:null, ao:null, hole:[2,4] },
+  f3: { f: x => (x*x+x)/(x+2),     str:'(x²+x)/(x+2)',     av:[-2], ah:null, ao:[1,-1] },
+  f4: { f: x => 1/(x*x-1),         str:'1/(x²−1)',          av:[-1,1], ah:[0], ao:null },
+  f5: { f: x => x*x*x/(x*x+1),     str:'x³/(x²+1)',         av:null, ah:null, ao:[1,0] },
+};
+function calcAsymptotes() {
+  const key = document.getElementById('asy-func').value;
+  const info = ASYFUNCS[key];
+  const el = document.getElementById('asy-res');
+  let lines = [];
+  if (info.av && info.av.length) lines.push(`AV : x = ${info.av.join(', x = ')}`);
+  else if (info.av === null) lines.push('Pas d\'asymptote verticale');
+  if (info.ah !== null) lines.push(info.ah ? `AH : y = ${info.ah.join(', y = ')}` : 'Pas d\'asymptote horizontale');
+  if (info.ao) lines.push(`AO : y = ${info.ao[0]}x ${info.ao[1]>=0?'+':''} ${info.ao[1]}`);
+  if (info.hole) lines.push(`Trou (point exclu) en x=${info.hole[0]}, y→${info.hole[1]}`);
+  el.textContent = lines.join('  |  ');
+}
+calcAsymptotes();
+
+// ── CALCULATEUR TVI ──────────────────────────────────
+function getTVIFunc(key) {
+  switch(key) {
+    case 'cubic': return x => x*x*x - 2;
+    case 'cos':   return x => Math.cos(x) - x;
+    case 'exp':   return x => Math.exp(x) - 3;
+    case 'log':   return x => Math.log(x) + 1;
+    case 'poly':  return x => x*x*x*x - 3*x + 1;
+    default: return x => x;
+  }
+}
+function calcTVI() {
+  const key = document.getElementById('tvi-func').value;
+  const a   = +document.getElementById('tvi-a').value;
+  const b   = +document.getElementById('tvi-b').value;
+  const eps = +document.getElementById('tvi-eps').value || 0.001;
+  const el  = document.getElementById('tvi-res');
+  const f   = getTVIFunc(key);
+
+  let fa, fb;
+  try { fa = f(a); fb = f(b); } catch(e) { el.textContent = 'Erreur dans le calcul'; return; }
+  if (!isFinite(fa) || !isFinite(fb)) { el.textContent = 'f non définie sur [a,b]'; return; }
+
+  if (fa * fb >= 0) {
+    el.innerHTML = `f(${a})=${R4(fa)}, f(${b})=${R4(fb)} — même signe ⚠ TVI non applicable directement`;
+    return;
+  }
+
+  // Dichotomie
+  let lo = a, hi = b, iter = 0;
+  while (hi - lo > eps && iter < 1000) {
+    const m = (lo + hi) / 2;
+    const fm = f(m);
+    if (fa * fm <= 0) { hi = m; } else { lo = m; fa = fm; }
+    iter++;
+  }
+  const c = (lo + hi) / 2;
+  el.innerHTML = `TVI ✓ : f(${a})=${R4(f(a<lo?a:lo))}, f(${b})=${R4(f(hi))} — signes opposés\nSolution sur [${R4(lo)}, ${R4(hi)}] après ${iter} itérations\nc ≈ ${R4(c)}, f(c) ≈ ${R4(f(c))}`;
+  if (window.MathJax) MathJax.typeset([el]);
+}
+calcTVI();
+
+// ── PYODIDE ──────────────────────────────────────────
+let pyodide = null, pyoLoad = false;
+const origC = {};
+document.querySelectorAll('.py-code').forEach(ta => { origC[ta.id] = ta.value; });
+async function loadPyo() {
+  if (pyodide) return true; if (pyoLoad) return false; pyoLoad = true;
+  const st = document.getElementById('py-status'); st.textContent = '⏳ Chargement Python…';
+  try {
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js';
+    document.head.appendChild(s); await new Promise((res, rej) => { s.onload = res; s.onerror = rej; });
+    pyodide = await window.loadPyodide();
+    st.textContent = '✓ Python prêt'; st.classList.add('ready'); setTimeout(() => st.classList.add('hidden'), 3000);
+    return true;
+  } catch(e) { st.textContent = '✗ Erreur Python'; return false; }
+}
+async function runPy(id) {
+  const code = document.getElementById(id+'-code').value;
+  const out  = document.getElementById(id+'-out');
+  out.className = 'py-out active'; out.textContent = '⏳ Exécution…'; out.style.color = '#888';
+  const ok = await loadPyo();
+  if (!ok) { out.className = 'py-out active error'; out.textContent = 'Python non disponible.'; return; }
+  try {
+    let stdout = ''; pyodide.setStdout({ batched: s => stdout += s + '\n' });
+    await pyodide.runPythonAsync(code);
+    out.className = 'py-out active'; out.style.color = '#a6e3a1'; out.textContent = stdout || '(aucune sortie)';
+  } catch(e) { out.className = 'py-out active error'; out.textContent = '⚠ ' + e.message; }
+}
+function dlPy(id) {
+  const code = document.getElementById(id+'-code').value;
+  const fname = document.getElementById(id+'-code').closest('.py-block').querySelector('.py-title').textContent.trim();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([code], { type: 'text/plain' })); a.download = fname; a.click();
+}
+function rstPy(id) {
+  document.getElementById(id+'-code').value = origC[id+'-code'];
+  const out = document.getElementById(id+'-out'); out.className = 'py-out'; out.textContent = '';
+}
+
+// ── QCM ──────────────────────────────────────────────
+const allQ = [
+  { q:"\\(\\displaystyle\\lim_{x\\to 1}\\frac{x^2-1}{x-1}\\) vaut :",
+    opts:["\\(0\\)","\\(1\\)","\\(2\\)","\\(+\\infty\\)"], ans: 2,
+    exp:"Factorisation : \\(\\frac{(x-1)(x+1)}{x-1}=x+1\\to 2\\)." },
+  { q:"La droite \\(y=\\ell\\) est une asymptote horizontale de \\(f\\) en \\(+\\infty\\) si :",
+    opts:["\\(\\lim_{x\\to\\ell}f(x)=+\\infty\\)","\\(\\lim_{x\\to+\\infty}f(x)=\\ell\\)","\\(f(\\ell)=+\\infty\\)","\\(f\\) est croissante"], ans: 1,
+    exp:"Par définition : \\(\\lim_{x\\to+\\infty}f(x)=\\ell\\in\\mathbb{R}\\) ⟺ AH \\(y=\\ell\\)." },
+  { q:"\\(\\displaystyle\\lim_{x\\to+\\infty}\\frac{e^x}{x^{100}}\\) vaut :",
+    opts:["\\(0\\)","\\(100\\)","\\(+\\infty\\)","\\(1\\)"], ans: 2,
+    exp:"Croissance comparée : l'exponentielle l'emporte sur tout polynôme." },
+  { q:"\\(\\displaystyle\\lim_{x\\to 0^+}x\\ln x\\) vaut :",
+    opts:["\\(0\\)","\\(-\\infty\\)","\\(1\\)","\\(-1\\)"], ans: 0,
+    exp:"Résultat classique : \\(\\lim_{x\\to 0^+}x\\ln x=0\\) (démonstration par substitution \\(t=-\\ln x\\))." },
+  { q:"Le théorème des valeurs intermédiaires garantit l'existence d'une solution de \\(f(x)=k\\) sur \\([a,b]\\) si :",
+    opts:["\\(f\\) est dérivable sur \\([a,b]\\)","\\(f\\) est continue sur \\([a,b]\\) et \\(k\\) est compris entre \\(f(a)\\) et \\(f(b)\\)","\\(f(a)=f(b)\\)","\\(f\\) est croissante"], ans: 1,
+    exp:"C'est exactement l'hypothèse du TVI : continuité + \\(k\\) entre \\(f(a)\\) et \\(f(b)\\)." },
+  { q:"La forme indéterminée \\(\\frac{\\infty}{\\infty}\\) est levée en divisant par :",
+    opts:["La somme des termes","La plus grande puissance de \\(x\\)","Le terme constant","Le coefficient dominant du numérateur"], ans: 1,
+    exp:"On divise numérateur et dénominateur par la plus grande puissance présente pour identifier la limite." },
+  { q:"\\(f\\) est continue en \\(a\\) si et seulement si :",
+    opts:["\\(f'(a)\\) existe","\\(\\lim_{x\\to a}f(x)=f(a)\\)","\\(f\\) est croissante en \\(a\\)","\\(f(a)=0\\)"], ans: 1,
+    exp:"Définition : continuité en \\(a\\) ⟺ la limite existe (finie) et est égale à \\(f(a)\\)." },
+  { q:"La méthode de dichotomie converge en \\(n\\) itérations vers une précision de :",
+    opts:["\\(\\frac{b-a}{n}\\)","\\((b-a)\\cdot 2^{-n}\\)","\\((b-a)^n\\)","\\(\\frac{1}{n^2}\\)"], ans: 1,
+    exp:"Chaque itération divise l'intervalle par 2 : après \\(n\\) étapes, la longueur est \\((b-a)/2^n\\)." },
+  { q:"Quelle est l'asymptote oblique de \\(f(x)=\\frac{x^2+1}{x}\\) en \\(+\\infty\\) ?",
+    opts:["\\(y=x\\)","\\(y=x+1\\)","\\(y=x-1\\)","\\(y=1\\)"], ans: 0,
+    exp:"\\(f(x)=x+\\frac{1}{x}\\), donc \\(f(x)-x=\\frac{1}{x}\\to 0\\). L'AO est \\(y=x\\)." },
+  { q:"\\(\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\ln x}{x}\\) vaut :",
+    opts:["\\(1\\)","\\(+\\infty\\)","\\(0\\)","\\(-1\\)"], ans: 2,
+    exp:"Croissance comparée : \\(\\ln x\\ll x\\) quand \\(x\\to+\\infty\\), donc \\(\\frac{\\ln x}{x}\\to 0\\)." },
+  { q:"La droite \\(x=a\\) est une asymptote verticale si :",
+    opts:["\\(f(a)=0\\)","\\(\\lim_{x\\to a}|f(x)|=+\\infty\\)","\\(f'(a)\\) n'existe pas","\\(f\\) n'est pas définie sur \\(\\mathbb{R}\\)"], ans: 1,
+    exp:"AV en \\(x=a\\) ⟺ \\(\\lim_{x\\to a^+}|f(x)|=+\\infty\\) ou \\(\\lim_{x\\to a^-}|f(x)|=+\\infty\\)." },
+  { q:"Pour lever la FI \\(\\infty-\\infty\\) avec des racines carrées, on utilise :",
+    opts:["La factorisation par \\(x\\)","Le développement de Taylor","La multiplication par la quantité conjuguée","La règle de L'Hôpital (hors programme)"], ans: 2,
+    exp:"Ex. : \\(\\sqrt{x+1}-\\sqrt{x}=\\frac{1}{\\sqrt{x+1}+\\sqrt{x}}\\to 0\\). La conjuguée lève la FI." },
+];
+
+let curQ=[], answered={}, cSec=0, cPaused=false, cIntv=null;
+function shuf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function pad2(n){return String(n).padStart(2,'0');}
+
+function newQCM(){
+  answered={}; curQ=shuf(allQ).slice(0,8);
+  document.getElementById('qcm-r').classList.remove('active');
+  document.getElementById('sc-v').textContent='0 / 0';
+  resetC(); startC(); renderQ();
+}
+function renderQ(){
+  const c=document.getElementById('qcm-c');
+  c.innerHTML=curQ.map((q,qi)=>`
+    <div class="qcm-q" id="qq-${qi}">
+      <div class="qcm-question">${qi+1}. ${q.q}</div>
+      <div class="qcm-opts">
+        ${q.opts.map((o,oi)=>`
+          <div class="qcm-opt" id="opt-${qi}-${oi}" onclick="selO(${qi},${oi})">
+            <span class="opt-l">${String.fromCharCode(65+oi)}</span><span>${o}</span>
+          </div>`).join('')}
+      </div>
+      <div class="qcm-fb" id="fb-${qi}"></div>
+    </div>`).join('');
+  if(window.MathJax) MathJax.typeset([c]);
+}
+function selO(qi,oi){
+  if(answered[qi]!==undefined)return;
+  document.querySelectorAll(`#qq-${qi} .qcm-opt`).forEach(e=>e.classList.remove('selected'));
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+  answered[qi]=oi;
+}
+function submitQCM(){
+  let sc=0,tot=curQ.length;
+  curQ.forEach((q,qi)=>{
+    const ch=answered[qi];
+    const qEl=document.getElementById(`qq-${qi}`), fb=document.getElementById(`fb-${qi}`);
+    q.opts.forEach((_,oi)=>{
+      const el=document.getElementById(`opt-${qi}-${oi}`);
+      el.classList.add('disabled');
+      if(oi===q.ans) el.classList.add('correct');
+      if(ch===oi&&ch!==q.ans) el.classList.add('wrong');
+    });
+    if(ch===q.ans){sc++;qEl.classList.add('correct');fb.innerHTML=`✓ Correct ! ${q.exp}`;}
+    else{qEl.classList.add('wrong');fb.innerHTML=`✗ ${ch===undefined?'Non répondu. ':''}Réponse : <strong>${q.opts[q.ans]}</strong>. ${q.exp}`;}
+    fb.classList.add('active');
+  });
+  document.getElementById('sc-v').textContent=`${sc} / ${tot}`;
+  const pct=Math.round(sc/tot*100);
+  const msg=pct>=87?'🏆 Excellent — maîtrise complète des limites !':pct>=62?'👍 Bien ! Quelques notions à revoir.':'📚 À retravailler — relisez les définitions et théorèmes.';
+  document.getElementById('r-sc').textContent=`${sc} / ${tot} — ${pct} %`;
+  document.getElementById('r-msg').textContent=msg;
+  document.getElementById('qcm-r').classList.add('active');
+  if(window.MathJax) MathJax.typeset([document.getElementById('qcm-r'), document.getElementById('qcm-c')]);
+  stopC();
+}
+function startC(){stopC();cPaused=false;document.getElementById('btn-c').textContent='Pause';cIntv=setInterval(()=>{if(!cPaused){cSec++;document.getElementById('c-d').textContent=`${pad2(Math.floor(cSec/60))}:${pad2(cSec%60)}`;}},1000);}
+function stopC(){clearInterval(cIntv);cIntv=null;}
+function resetC(){stopC();cSec=0;cPaused=false;document.getElementById('c-d').textContent='00:00';document.getElementById('btn-c').textContent='Pause';}
+function toggleC(){cPaused=!cPaused;document.getElementById('btn-c').textContent=cPaused?'Reprendre':'Pause';}
+
+newQCM();
+
+// ── SCROLL REVEAL & NAV ──────────────────────────────
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.07});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const navLinks=document.querySelectorAll('nav a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  document.querySelectorAll('main section').forEach(s=>{if(window.scrollY>=s.offsetTop-130)cur=s.id;});
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+</script>
+</body>
+</html>
